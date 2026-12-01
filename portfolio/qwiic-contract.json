@@ -1,0 +1,29 @@
+{
+  "connector": "J11",
+  "pins": {
+    "1": {
+      "net": "GND"
+    },
+    "2": {
+      "net": "QWIIC_3.3V",
+      "with_pin": [
+        "U4",
+        "OUT"
+      ]
+    },
+    "3": {
+      "net": "SDA",
+      "with_pin": [
+        "U8",
+        "(SDA1/SDI1/RX1/SCCIO)D9"
+      ]
+    },
+    "4": {
+      "net": "SCL",
+      "with_pin": [
+        "U8",
+        "(SCL1/SCK1/TX1/SCCLK)D8"
+      ]
+    }
+  }
+}
