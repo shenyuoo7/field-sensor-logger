@@ -2,25 +2,21 @@
 
 为低功耗记录仪的 Qwiic 扩展口建立逐脚接线约束，读取 EAGLE 原理图并核对供电、地与 I2C 总线。报告列出实际网络和期望连接，供改板时检查传感器供电域及信号线。
 
-**[查看核心源码 · `qwiic_audit.py`](qwiic_audit.py)**
+## 系统源码
 
-[test_portfolio.py](test_portfolio.py) · [qwiic-contract.json](qwiic-contract.json)
+系统采用 [OpenLog_Artemis](https://github.com/sparkfun/OpenLog_Artemis/tree/f9c8e66b7da6f27a4bf9be55016c5b9231b9fb22) 的源码快照，点击下列目录或文件即可查看实现。
 
-## 快速运行
+- [记录仪固件](Firmware)
+- [电路板设计](Hardware)
+- [固件构建](COMPILE_BINARY.md)
 
-在本仓库根目录运行。环境要求：Python 3.11 或更高版本。
+[原工程构建与运行说明](README.upstream.md)
 
-```sh
-python qwiic_audit.py vendor/OpenLog_Artemis/Hardware/SparkFun_Artemis_OpenLog.sch qwiic-contract.json
-python -B -m unittest discover -s . -v
-```
+## 本仓库扩展
 
-## 验证范围
+**[查看核心源码 · `qwiic_audit.py`](project-extensions/field-sensor-logger/qwiic_audit.py)**
 
-静态检查中，OpenLog 原版原理图的四个引脚均符合接线要求。在测试图中把扩展口供电改接常供 3.3 V 后，报告列出 J11 供电脚的实际网名和期望电源网。
+[扩展说明、输入样例及运行步骤](project-extensions/field-sensor-logger/README.md)。运行其中命令前，将当前目录切换到 `project-extensions/field-sensor-logger`。
 
-[输入格式、接口说明与更多用法](IMPLEMENTATION.md)
+原工程的 GitHub Actions 配置保存在 `.github/upstream-workflows/`，可在本地查阅。
 
-## 接口与来源
-
-随仓附有 OpenLog_Artemis 的相关设计文件及许可，供本地复现。[文件来源与版本](UPSTREAM.md)
