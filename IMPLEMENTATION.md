@@ -7,13 +7,13 @@ In the upstream schematic, U4 is an AP2112 regulator. Its enable net is QWIIC_PW
 ## Replay
 
 ```text
-python -B portfolio/qwiic_audit.py Hardware/SparkFun_Artemis_OpenLog.sch portfolio/qwiic-contract.json
+python -B qwiic_audit.py vendor/OpenLog_Artemis/Hardware/SparkFun_Artemis_OpenLog.sch qwiic-contract.json
 ```
 
 ## Regression checks
 
 ```text
-python -B -m unittest discover -s portfolio -v
+python -B -m unittest discover -s . -v
 ```
 
 Requires Python 3.10 or newer and its standard library. Run from the repository root. Exit codes are 0 for accepted evidence, 1 for a reported issue, and 2 for invalid or incomplete input.

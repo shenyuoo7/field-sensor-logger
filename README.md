@@ -1,8 +1,26 @@
-# 野外多传感器数据记录仪
+# OpenLog 记录仪传感器扩展接口电气连接审查系统
 
-外场测试人员需要一块能独立采集、休眠并保存读数的设备。传感器上电太慢或 SD 卡写入时供电波动，都可能让一次无人值守采集留下空档。
+为低功耗记录仪的 Qwiic 扩展口建立逐脚接线约束，读取 EAGLE 原理图并核对供电、地与 I2C 总线。报告列出实际网络和期望连接，供改板时检查传感器供电域及信号线。
 
-[代码、样例和运行方式](portfolio/README.md)
+**[查看核心源码 · `qwiic_audit.py`](qwiic_audit.py)**
 
-原工程 https://github.com/sparkfun/OpenLog_Artemis ，对应提交为 `f9c8e66b7da6f27a4bf9be55016c5b9231b9fb22`。
-需要原工程接口的用例，请检出此版本，将本仓库的 portfolio 目录放在其根目录，再按项目说明运行。
+[test_portfolio.py](test_portfolio.py) · [qwiic-contract.json](qwiic-contract.json)
+
+## 快速运行
+
+在本仓库根目录运行。环境要求：Python 3.11 或更高版本。
+
+```sh
+python qwiic_audit.py vendor/OpenLog_Artemis/Hardware/SparkFun_Artemis_OpenLog.sch qwiic-contract.json
+python -B -m unittest discover -s . -v
+```
+
+## 验证范围
+
+静态检查中，OpenLog 原版原理图的四个引脚均符合接线要求。在测试图中把扩展口供电改接常供 3.3 V 后，报告列出 J11 供电脚的实际网名和期望电源网。
+
+[输入格式、接口说明与更多用法](IMPLEMENTATION.md)
+
+## 接口与来源
+
+随仓附有 OpenLog_Artemis 的相关设计文件及许可，供本地复现。[文件来源与版本](UPSTREAM.md)
