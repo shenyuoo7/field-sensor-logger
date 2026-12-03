@@ -18,8 +18,4 @@ python -B -m unittest discover -s . -v
 
 - [查看核心源码 · qwiic_audit.py](project-extensions/field-sensor-logger/qwiic_audit.py)
 - [记录仪固件](Firmware) · [电路板设计](Hardware) · [固件构建](COMPILE_BINARY.md)
-- [接口、输入格式与示例](project-extensions/field-sensor-logger/IMPLEMENTATION.md)
-
-## 开源组件与许可
-
-SparkFun OpenLog Artemis 提供记录仪原理图与固件。 [SparkFun OpenLog Artemis 固定版本](https://github.com/sparkfun/OpenLog_Artemis/tree/f9c8e66b7da6f27a4bf9be55016c5b9231b9fb22) · [构建文档](README.upstream.md) · [许可说明](LICENSE.md)
+- [接口、输入格式与示例](project-extensions/field-sensor-logger/IMPLEMENTATION.md) · [OpenLog Artemis 硬件与固件文档](README.upstream.md)
